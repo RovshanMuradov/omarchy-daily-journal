@@ -1,0 +1,35 @@
+#!/bin/bash
+
+set -euo pipefail
+
+date_key="${1:-}"
+if [[ ! $date_key =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+  echo "Invalid journal date: $date_key" >&2
+  exit 2
+fi
+
+if ! normalized_date=$(date --date="$date_key" +%F 2>/dev/null) || [[ $normalized_date != "$date_key" ]]; then
+  echo "Invalid journal date: $date_key" >&2
+  exit 2
+fi
+
+plugin_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+vault="$HOME/Documents/Journal"
+template="$vault/_templates/Daily Journal.md"
+daily_notes_config="$vault/.obsidian/daily-notes.json"
+
+mkdir -p "$vault/.obsidian" "$vault/_templates"
+[[ -f $template ]] || cp "$plugin_dir/templates/Daily Journal.md" "$template"
+[[ -f $daily_notes_config ]] || cp "$plugin_dir/defaults/daily-notes.json" "$daily_notes_config"
+
+year="${date_key:0:4}"
+month="${date_key:5:2}"
+note="$vault/$year/$month/$date_key.md"
+
+if [[ ! -e $note ]]; then
+  mkdir -p "$(dirname "$note")"
+  sed "s/{{date:YYYY-MM-DD}}/$date_key/g" "$template" >"$note"
+fi
+
+encoded_path=$(jq -rn --arg path "$note" '$path | @uri')
+exec uwsm-app -- obsidian "obsidian://open?path=$encoded_path"

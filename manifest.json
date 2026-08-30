@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "rovshan.daily-journal",
+  "name": "Daily Journal",
+  "version": "1.0.0",
+  "author": "Rovshan Muradov",
+  "description": "Date/time label with a calendar that opens daily journal entries",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Daily Journal",
+    "description": "Open a Markdown journal entry by clicking a calendar day",
+    "category": "Time",
+    "allowMultiple": false
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.clock"
+  }
+}

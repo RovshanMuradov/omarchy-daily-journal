@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -euo pipefail
+
+plugin_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+vault="$HOME/Documents/Journal"
+
+mkdir -p "$vault/.obsidian" "$vault/_templates"
+[[ -f "$vault/_templates/Daily Journal.md" ]] || cp "$plugin_dir/templates/Daily Journal.md" "$vault/_templates/Daily Journal.md"
+[[ -f "$vault/.obsidian/daily-notes.json" ]] || cp "$plugin_dir/defaults/daily-notes.json" "$vault/.obsidian/daily-notes.json"
+
+printf 'Journal vault prepared at %s\n' "$vault"
+printf 'Open this folder as an Obsidian vault once before clicking a calendar day.\n'
