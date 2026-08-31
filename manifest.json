@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "Rovshan Muradov",
   "license": "MIT",
-  "description": "Date/time label with a calendar that opens daily journal entries",
+  "description": "Click the clock to open a calendar, then select any date to create or open its journal note in Obsidian.",
   "kinds": [
     "bar-widget"
   ],

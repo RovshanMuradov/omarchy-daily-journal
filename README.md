@@ -1,6 +1,6 @@
 # Omarchy Daily Journal
 
-An Omarchy clock plugin that opens an Obsidian journal note when a calendar day is clicked.
+Click the Omarchy clock to open a calendar, then select any date to create or open its journal note in Obsidian.
 
 ## Features
 
