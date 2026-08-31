@@ -16,8 +16,8 @@ import "Model.js" as Model
 // anchor against.
 Panel {
   id: root
-  moduleName: "omarchy.clock"
-  ipcTarget: "omarchy.clock"
+  moduleName: "io.github.rovshanmuradov.daily-journal"
+  ipcTarget: "io.github.rovshanmuradov.daily-journal"
   manageIpc: false
 
   property var anchorItem: null

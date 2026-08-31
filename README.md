@@ -20,8 +20,10 @@ An Omarchy clock plugin that opens an Obsidian journal note when a calendar day 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/RovshanMuradov/omarchy-daily-journal.git --enable
-~/.config/omarchy/plugins/rovshan.daily-journal/setup
+omarchy plugin add https://github.com/RovshanMuradov/omarchy-daily-journal.git --yes
+omarchy plugin disable omarchy.clock
+omarchy plugin enable io.github.rovshanmuradov.daily-journal --section center --after omarchy.indicators
+~/.config/omarchy/plugins/io.github.rovshanmuradov.daily-journal/setup
 ```
 
 Open `~/Documents/Journal` as an Obsidian vault once. After that, click any date in the Omarchy calendar to create or open its note.
@@ -52,13 +54,25 @@ tags:
 
 The bundled template and Daily Notes configuration are copied only when their destination files do not already exist.
 
+## Setup scope
+
+The setup command uses no `sudo`, network access, or background service. It only creates these files when they are missing:
+
+```text
+~/Documents/Journal/_templates/Daily Journal.md
+~/Documents/Journal/.obsidian/daily-notes.json
+```
+
+Existing files are never overwritten.
+
 ## Uninstall
 
 ```bash
-omarchy plugin remove rovshan.daily-journal
+omarchy plugin remove io.github.rovshanmuradov.daily-journal
+omarchy plugin enable omarchy.clock --section center --after omarchy.indicators
 ```
 
-Uninstalling the plugin does not remove `~/Documents/Journal`.
+Uninstalling the plugin does not remove `~/Documents/Journal`, its notes, template, or Obsidian settings.
 
 ## Attribution
 

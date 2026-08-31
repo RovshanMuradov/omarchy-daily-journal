@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "rovshan.daily-journal",
+  "id": "io.github.rovshanmuradov.daily-journal",
   "name": "Daily Journal",
   "version": "1.0.0",
   "author": "Rovshan Muradov",
+  "license": "MIT",
   "description": "Date/time label with a calendar that opens daily journal entries",
   "kinds": [
     "bar-widget"
@@ -15,9 +16,7 @@
     "displayName": "Daily Journal",
     "description": "Open a Markdown journal entry by clicking a calendar day",
     "category": "Time",
-    "allowMultiple": false
-  },
-  "omarchy": {
-    "clonedFrom": "omarchy.clock"
+    "allowMultiple": false,
+    "defaultSection": "center"
   }
 }
