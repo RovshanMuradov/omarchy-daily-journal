@@ -4,9 +4,7 @@ Click the Omarchy clock to open a calendar, then select any date to create or op
 
 ## Demo
 
-[![Omarchy Daily Journal demo](preview.webp)](assets/daily-journal-demo.mp4)
-
-Click the preview to watch the full workflow.
+![Omarchy Daily Journal demo](assets/daily-journal-demo.gif)
 
 ## Features
 
