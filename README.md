@@ -2,6 +2,12 @@
 
 Click the Omarchy clock to open a calendar, then select any date to create or open its journal note in Obsidian.
 
+## Demo
+
+[![Omarchy Daily Journal demo](preview.webp)](assets/daily-journal-demo.mp4)
+
+Click the preview to watch the full workflow.
+
 ## Features
 
 - Keeps the stock Omarchy clock and calendar design.
